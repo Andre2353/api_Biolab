@@ -1,35 +1,45 @@
 package com.example.biolab.entities;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
 @Entity
+@Table(name = "usuarios")
 public class Usuario {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(nullable = false)
-    private long id;
+    private Long id;
+
+    @Column(nullable = false, length = 120)
     private String nome;
+
+    @Column(nullable = false, unique = true, length = 160)
     private String email;
 
-    public Usuario(){}
+    public Usuario() {
+    }
 
-    public Usuario(long id, String nome, String email) {
+    public Usuario(String nome, String email) {
+        this.nome = nome;
+        this.email = email;
+    }
+
+    public Usuario(Long id, String nome, String email) {
         this.id = id;
         this.nome = nome;
         this.email = email;
     }
 
-    public Usuario( String nome, String email) {
-        this.nome = nome;
-        this.email = email;
-    }
-
-    public long getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(long id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
@@ -48,6 +58,4 @@ public class Usuario {
     public void setEmail(String email) {
         this.email = email;
     }
-
-
 }
