@@ -1,16 +1,31 @@
 package com.biolab.copa.entities;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
 @Entity
+@Table(name = "selecoes")
 public class Selecao {
+
     @Id
-    @GeneratedValue
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(nullable = false, length = 100)
     private String nome;
+
+    @Column(nullable = false, length = 100)
     private String uniforme;
+
+    @Column(nullable = false, length = 100)
     private String mascote;
-    public Selecao(){}
+
+    public Selecao() {
+    }
 
     public Selecao(String nome, String uniforme, String mascote) {
         this.nome = nome;
